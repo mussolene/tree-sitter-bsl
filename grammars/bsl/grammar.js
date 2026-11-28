@@ -345,6 +345,7 @@ module.exports = grammar({
         repeat($._statement),
         $.EXCEPT_KEYWORD,
         repeat($._exception_statement),
+        optional(alias($._rise_error_final_rethrow_statement, $.rise_error_statement)),
         $.ENDTRY_KEYWORD,
         optional(';'),
       )),
@@ -356,6 +357,8 @@ module.exports = grammar({
       ),
 
     _rise_error_rethrow_statement: ($) => seq($.RAISE_KEYWORD, ';'),
+
+    _rise_error_final_rethrow_statement: ($) => prec(1, $.RAISE_KEYWORD),
 
     rise_error_statement: ($) =>
       prec.right(seq($.RAISE_KEYWORD, choice(prec(1, $.arguments), $.expression), optional(';'))),

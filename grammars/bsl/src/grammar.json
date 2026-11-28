@@ -662,6 +662,23 @@
             }
           },
           {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_rise_error_final_rethrow_statement"
+                },
+                "named": true,
+                "value": "rise_error_statement"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
             "type": "SYMBOL",
             "name": "ENDTRY_KEYWORD"
           },
@@ -710,6 +727,14 @@
           "value": ";"
         }
       ]
+    },
+    "_rise_error_final_rethrow_statement": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SYMBOL",
+        "name": "RAISE_KEYWORD"
+      }
     },
     "rise_error_statement": {
       "type": "PREC_RIGHT",

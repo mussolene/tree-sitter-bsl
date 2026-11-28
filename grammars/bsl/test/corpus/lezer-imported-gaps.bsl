@@ -123,6 +123,28 @@ Lezer import: exception branch bare rethrow
       (RAISE_KEYWORD))
     (ENDTRY_KEYWORD)))
 
+=============================================
+Exception branch final bare rethrow without separator
+=============================================
+Попытка
+    Действие();
+Исключение
+    ВызватьИсключение
+КонецПопытки
+---
+
+(source_file
+  (try_statement
+    (TRY_KEYWORD)
+    (call_statement
+      (method_call
+        name: (identifier)
+        arguments: (arguments)))
+    (EXCEPT_KEYWORD)
+    (rise_error_statement
+      (RAISE_KEYWORD))
+    (ENDTRY_KEYWORD)))
+
 =========================================
 Lezer import: standalone bare raise
 =========================================
